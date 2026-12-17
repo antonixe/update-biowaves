@@ -12,27 +12,24 @@ export function Products() {
   }
 
   return (
-    <section id="products" className="section bg-[var(--paper)]" aria-labelledby="products-heading">
+    <section id="products" className="bg-[var(--paper)] py-12 sm:py-14" aria-labelledby="products-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
         <ScrollAnimation>
-          <div className="flex flex-col gap-4 border-b border-[color-mix(in_oklch,var(--ink)_14%,transparent)] pb-7 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="section-label">Security</p>
-              <h2 id="products-heading" className="section-title mt-3">Add-ons we install.</h2>
-            </div>
-            <p className="max-w-md text-lg font-semibold leading-7 text-[var(--ink-soft)]">
-              Quote security with the internet survey.
-            </p>
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+            <p className="section-label">Security</p>
+            <h2 id="products-heading" className="text-2xl font-semibold tracking-[-0.02em] text-[var(--ink)] sm:text-3xl">
+              Add-ons we install.
+            </h2>
           </div>
         </ScrollAnimation>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {products.map(({ name, spec, price, image, imageAlt, icon }, index) => {
             const Icon = icons[icon as keyof typeof icons] ?? Camera
             return (
             <ScrollAnimation key={name} delay={index * 70}>
-              <article className="group flex min-h-full flex-col overflow-hidden rounded-lg border border-[color-mix(in_oklch,var(--ink)_14%,transparent)] bg-[var(--field)]">
-                <figure className="aspect-[4/3] overflow-hidden border-b border-[color-mix(in_oklch,var(--ink)_12%,transparent)] bg-[var(--route)]">
+              <article className="group flex min-h-full flex-col overflow-hidden rounded-lg border border-[color-mix(in_oklch,var(--ink)_12%,transparent)] bg-[var(--field)]">
+                <figure className="aspect-[16/9] overflow-hidden bg-[var(--route)]">
                   <img
                     src={image}
                     alt={imageAlt}
@@ -42,22 +39,24 @@ export function Products() {
                     style={{ transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)" }}
                   />
                 </figure>
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="flex items-center justify-between">
-                    <Icon className="h-7 w-7 text-[var(--signal)]" />
-                    <span className="rounded bg-[var(--service)] px-2 py-1 font-mono text-[0.62rem] font-bold uppercase tracking-[0.1em] text-[var(--service-ink)]">
-                      From
-                    </span>
+                <div className="flex flex-1 flex-col p-4">
+                  <h3 className="flex items-center gap-2 font-medium text-[var(--ink)]">
+                    <Icon className="h-4 w-4 text-[var(--signal)]" />
+                    {name}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-[var(--ink-soft)]">{spec}</p>
+                  <div className="mt-auto flex items-center justify-between pt-4">
+                    <p className="text-sm text-[var(--ink-soft)]">
+                      From <span className="font-medium text-[var(--ink)]">{price}</span>
+                    </p>
+                    <button
+                      onClick={scrollToContact}
+                      className="focus-ring inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-[var(--signal)] hover:text-[var(--ink)]"
+                    >
+                      Get a quote
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
                   </div>
-                  <h3 className="mt-7 text-3xl font-bold leading-none text-[var(--ink)]">{name}</h3>
-                  <p className="mt-3 font-mono text-sm font-bold uppercase tracking-[0.08em] text-[var(--ink-soft)]">{spec}</p>
-                  <button
-                    onClick={scrollToContact}
-                    className="focus-ring mt-8 flex w-full items-center justify-between rounded-md bg-[var(--solid)] px-4 py-3 text-left font-bold text-[var(--solid-ink)] transition-colors duration-200 hover:bg-[var(--solid-hover)]"
-                  >
-                    <span>{price}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
                 </div>
               </article>
             </ScrollAnimation>

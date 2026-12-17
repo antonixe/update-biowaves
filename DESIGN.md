@@ -15,19 +15,19 @@ colors:
   stone-text: "#f5f5f4"
 typography:
   display:
-    fontFamily: "Barlow, system-ui, sans-serif"
+    fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "clamp(2.25rem, 7vw, 4.5rem)"
     fontWeight: 600
     lineHeight: 1.02
     letterSpacing: "normal"
   headline:
-    fontFamily: "Barlow, system-ui, sans-serif"
+    fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 4vw, 3rem)"
     fontWeight: 600
     lineHeight: 1.12
     letterSpacing: "normal"
   body:
-    fontFamily: "Barlow, system-ui, sans-serif"
+    fontFamily: "Manrope, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.75
@@ -112,8 +112,8 @@ The palette is restrained but not sterile: cream field surfaces, deep emerald st
 
 ## 3. Typography
 
-**Display Font:** Barlow with system fallback  
-**Body Font:** Barlow with system fallback  
+**Display Font:** Manrope with system fallback  
+**Body Font:** Manrope with system fallback  
 **Label/Mono Font:** Roboto Mono with monospace fallback
 
 **Character:** The typography is technical and approachable. It should feel like service documentation made public-facing, not a fashion editorial or a generic SaaS template.

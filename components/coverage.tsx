@@ -31,37 +31,37 @@ export function Coverage() {
   }
 
   return (
-    <section id="coverage" className="section bg-[var(--route)]" aria-labelledby="coverage-heading">
+    <section id="coverage" className="bg-[var(--route)] py-12 sm:py-14" aria-labelledby="coverage-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-5">
         <ScrollAnimation>
-          <div className="grid gap-6 border-b border-[color-mix(in_oklch,var(--ink)_14%,transparent)] pb-7 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
               <p className="section-label">Coverage</p>
-              <h2 id="coverage-heading" className="section-title mt-3 max-w-2xl">
+              <h2 id="coverage-heading" className="text-2xl font-semibold tracking-[-0.02em] text-[var(--ink)] sm:text-3xl">
                 Kapsabet coverage check.
               </h2>
             </div>
             <button
               onClick={scrollToContact}
-              className="focus-ring inline-flex h-12 w-fit items-center gap-2 rounded-md bg-[var(--service)] px-5 font-bold text-[var(--service-ink)]"
+              className="focus-ring inline-flex w-fit items-center gap-1.5 rounded-sm text-sm font-medium text-[var(--signal)] hover:text-[var(--ink)]"
             >
-              Confirm building
+              Confirm your building
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </ScrollAnimation>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[2fr_3fr] lg:items-start">
           <ScrollAnimation delay={80}>
-            <div className="overflow-hidden rounded-lg border border-[color-mix(in_oklch,var(--ink)_14%,transparent)] bg-[var(--paper)]">
-              <KapsabetMap />
-              <div className="flex flex-col gap-2 border-t border-[color-mix(in_oklch,var(--ink)_12%,transparent)] p-4 text-sm font-semibold text-[var(--ink-soft)] sm:flex-row sm:items-center sm:justify-between">
-                <span>Kapsabet center: 0.20387, 35.105</span>
+            <div className="overflow-hidden rounded-lg border border-[color-mix(in_oklch,var(--ink)_12%,transparent)] bg-[var(--paper)]">
+              <KapsabetMap compact />
+              <div className="flex items-center justify-between gap-2 border-t border-[color-mix(in_oklch,var(--ink)_10%,transparent)] px-4 py-3 text-sm text-[var(--ink-soft)]">
+                <span>{locations.length} covered points</span>
                 <a
                   href="https://www.openstreetmap.org/?mlat=0.20387&mlon=35.105#map=15/0.20387/35.105"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--signal)] hover:text-[var(--ink)]"
+                  className="font-medium text-[var(--signal)] hover:text-[var(--ink)]"
                 >
                   View on OpenStreetMap
                 </a>
@@ -69,16 +69,16 @@ export function Coverage() {
             </div>
           </ScrollAnimation>
 
-          <div className="grid gap-2 sm:grid-cols-2">
-            {locations.map((location, index) => (
-              <ScrollAnimation key={location} delay={index * 16}>
-                <div className="flex min-h-12 items-center gap-3 rounded-md border border-[color-mix(in_oklch,var(--ink)_12%,transparent)] bg-[var(--paper)] px-4 py-3 text-sm font-bold text-[var(--ink)]">
-                  <MapPin className="h-4 w-4 shrink-0 text-[var(--service)]" />
+          <ScrollAnimation delay={120}>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-[var(--ink)] sm:grid-cols-3">
+              {locations.map((location) => (
+                <li key={location} className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--service)]" />
                   {location}
-                </div>
-              </ScrollAnimation>
-            ))}
-          </div>
+                </li>
+              ))}
+            </ul>
+          </ScrollAnimation>
         </div>
       </div>
     </section>

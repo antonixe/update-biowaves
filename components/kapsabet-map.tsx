@@ -58,11 +58,14 @@ export function KapsabetMap({ compact = false }: KapsabetMapProps) {
         />
       ))}
 
-      {!compact && (
-        <div className="absolute bottom-3 left-3 rounded-md bg-[var(--paper)] px-3 py-2 text-xs font-semibold text-[var(--ink-soft)] shadow-sm">
-          Map tiles: OpenStreetMap contributors
-        </div>
-      )}
+      <a
+        href="https://www.openstreetmap.org/copyright"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute right-2 top-2 z-10 rounded bg-[var(--paper)]/95 px-2 py-1 text-[10px] font-medium leading-tight text-[var(--ink-soft)] shadow-sm sm:text-xs"
+      >
+        © OpenStreetMap contributors
+      </a>
     </div>
   )
 }

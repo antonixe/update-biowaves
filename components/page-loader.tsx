@@ -39,8 +39,8 @@ export function PageLoader() {
             </svg>
           </div>
           <div>
-            <p className="text-lg font-bold text-[var(--ink)]">Seacom Networks</p>
-            <p className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+            <p className="text-lg font-medium text-[var(--ink)]">Seacom Networks</p>
+            <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-[var(--ink-soft)]">
               Starting signal
             </p>
           </div>
