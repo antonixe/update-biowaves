@@ -136,6 +136,18 @@
   }
 }
 
+/* Theme toggle reveal: the toggle animates the new snapshot itself, so the
+   browser's default cross-fade is turned off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
 ::selection {
   background: var(--signal);
   color: var(--service-ink);
@@ -273,7 +285,7 @@
   color: color-mix(in oklch, var(--signal) 82%, var(--ink));
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.12em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -281,18 +293,18 @@
 
 .display-title {
   color: var(--ink);
-  font-size: clamp(3.2rem, 11vw, 7.6rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 0.9;
+  font-size: clamp(3rem, 9vw, 6.4rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1;
 }
 
 .section-title {
   color: var(--ink);
-  font-size: clamp(2rem, 4.8vw, 4.35rem);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 0.96;
+  font-size: clamp(1.9rem, 4.2vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
 .body-lead {

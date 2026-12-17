@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Barlow, Roboto_Mono } from "next/font/google"
+import { Manrope, Roboto_Mono } from "next/font/google"
 import "./globals.css"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
@@ -12,16 +12,17 @@ import { home, business, minPrice, startingPrice } from "@/lib/pricing"
 const homeFrom = minPrice(home)
 const businessFrom = minPrice(business)
 
-const brandSans = Barlow({
+// Variable font: one file covers every weight, so the page downloads less.
+const brandSans = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
 })
 
 const brandMono = Roboto_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-mono",
+  display: "swap",
 })
 
 export const metadata: Metadata = {

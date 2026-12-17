@@ -53,8 +53,8 @@ export function Header() {
               <Phone className="h-5 w-5 text-[var(--service)]" />
             </span>
             <span>
-              <span className="block text-base font-bold leading-none text-[var(--ink)]">Seacom Networks</span>
-              <span className="mt-1 hidden font-mono text-[0.62rem] font-bold uppercase tracking-[0.12em] text-[var(--ink-soft)] sm:block">
+              <span className="block text-base font-medium leading-none text-[var(--ink)]">Seacom Networks</span>
+              <span className="mt-1 hidden font-mono text-[0.62rem] font-medium uppercase tracking-[0.12em] text-[var(--ink-soft)] sm:block">
                 0707 019 898
               </span>
             </span>
@@ -66,7 +66,7 @@ export function Header() {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="focus-ring rounded-md px-3 py-2 text-sm font-bold text-[var(--ink)] hover:bg-[var(--route)]"
+                  className="focus-ring rounded-md px-3 py-2 text-sm font-medium text-[var(--ink)] hover:bg-[var(--route)]"
                 >
                   {item.name}
                 </a>
@@ -74,7 +74,7 @@ export function Header() {
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
-                  className="focus-ring rounded-md px-3 py-2 text-sm font-bold text-[var(--ink)] hover:bg-[var(--route)]"
+                  className="focus-ring rounded-md px-3 py-2 text-sm font-medium text-[var(--ink)] hover:bg-[var(--route)]"
                 >
                   {item.name}
                 </button>
@@ -88,7 +88,7 @@ export function Header() {
               href="https://wa.me/254707019898"
               target="_blank"
               rel="noopener noreferrer"
-              className="focus-ring inline-flex h-10 items-center gap-2 rounded-md bg-[var(--service)] px-4 text-sm font-bold text-[var(--service-ink)]"
+              className="focus-ring inline-flex h-10 items-center gap-2 rounded-md bg-[var(--service)] px-4 text-sm font-medium text-[var(--service-ink)]"
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp
@@ -121,19 +121,19 @@ export function Header() {
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="focus-ring flex w-full items-center justify-between border-b border-[color-mix(in_oklch,var(--ink)_14%,transparent)] px-5 py-5 text-left text-2xl font-bold text-[var(--ink)] last:border-b-0"
+                className="focus-ring flex w-full items-center justify-between border-b border-[color-mix(in_oklch,var(--ink)_14%,transparent)] px-5 py-5 text-left text-2xl font-semibold text-[var(--ink)] last:border-b-0"
               >
                 {item.name}
-                <span className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[var(--signal)]">test</span>
+                <span className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-[var(--signal)]">test</span>
               </a>
             ) : (
               <button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
-                className="focus-ring flex w-full items-center justify-between border-b border-[color-mix(in_oklch,var(--ink)_14%,transparent)] px-5 py-5 text-left text-2xl font-bold text-[var(--ink)] last:border-b-0"
+                className="focus-ring flex w-full items-center justify-between border-b border-[color-mix(in_oklch,var(--ink)_14%,transparent)] px-5 py-5 text-left text-2xl font-semibold text-[var(--ink)] last:border-b-0"
               >
                 {item.name}
-                <span className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[var(--signal)]">
+                <span className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-[var(--signal)]">
                   {item.href.replace("#", "")}
                 </span>
               </button>

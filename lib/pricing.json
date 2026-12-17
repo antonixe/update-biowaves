@@ -3,50 +3,58 @@
     {
       "name": "Basic",
       "speed": "5 Mbps",
-      "price": "KES 1,500"
+      "price": "KES 1,500",
+      "fit": "Light browsing and messaging"
     },
     {
       "name": "Standard",
       "speed": "10 Mbps",
-      "price": "KES 2,000"
+      "price": "KES 2,000",
+      "fit": "Everyday browsing and streaming"
     },
     {
       "name": "Premium",
       "speed": "20 Mbps",
-      "price": "KES 2,500"
+      "price": "KES 2,500",
+      "fit": "Video calls and several devices"
     },
     {
       "name": "Advanced",
       "speed": "30 Mbps",
-      "price": "KES 3,000"
+      "price": "KES 3,000",
+      "fit": "Busy homes and remote work"
     },
     {
       "name": "Ultimate",
       "speed": "50 Mbps",
-      "price": "KES 3,500"
+      "price": "KES 3,500",
+      "fit": "High-use households"
     }
   ],
   "business": [
     {
       "name": "Starter",
       "speed": "30 Mbps",
-      "price": "KES 5,000"
+      "price": "KES 5,000",
+      "fit": "Small offices and shops"
     },
     {
       "name": "Professional",
       "speed": "50 Mbps",
-      "price": "KES 8,000"
+      "price": "KES 8,000",
+      "fit": "Growing teams and offices"
     },
     {
       "name": "Enterprise",
       "speed": "100 Mbps",
-      "price": "KES 20,000"
+      "price": "KES 20,000",
+      "fit": "High-demand sites"
     }
   ],
   "security": [
     {
       "name": "Hikvision CCTV",
-      "spec": "8CH, HD, night vision",
+      "spec": "8-channel HD, night vision",
       "price": "KES 15,000",
       "image": "/security-cctv.jpg",
       "imageAlt": "Wall-mounted outdoor CCTV camera installed above an entry point.",
@@ -54,7 +62,7 @@
     },
     {
       "name": "IP Intercom",
-      "spec": "Video, audio, mobile",
+      "spec": "Video, audio, mobile access",
       "price": "KES 11,099",
       "image": "/security-ip-intercom.jpg",
       "imageAlt": "Outdoor video intercom keypad mounted in a protective metal housing.",
@@ -62,7 +70,7 @@
     },
     {
       "name": "Wireless Intercom",
-      "spec": "1 km, weatherproof",
+      "spec": "1 km range, weatherproof",
       "price": "KES 20,044",
       "image": "/security-wireless-intercom.jpg",
       "imageAlt": "Rooftop wireless antenna equipment for long-range building communication.",

@@ -1,6 +1,6 @@
 import data from "./pricing.json"
 
-export type Plan = { name: string; speed: string; price: string }
+export type Plan = { name: string; speed: string; price: string; fit?: string }
 export type Product = {
   name: string
   spec: string
