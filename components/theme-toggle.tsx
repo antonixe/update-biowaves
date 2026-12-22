@@ -18,7 +18,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <button className="grid h-10 w-10 place-items-center rounded-md border border-[color-mix(in_oklch,var(--ink)_14%,transparent)] bg-[var(--paper)]">
+      <button className="size-11">
         <span className="sr-only">Toggle theme</span>
       </button>
     )
@@ -70,11 +70,11 @@ export function ThemeToggle() {
     <button
       ref={buttonRef}
       onClick={toggleTheme}
-      className="focus-ring relative grid h-10 w-10 place-items-center overflow-hidden rounded-md border border-[color-mix(in_oklch,var(--ink)_14%,transparent)] bg-[var(--paper)] text-[var(--ink)] transition-colors hover:bg-[var(--route)]"
+      className="focus-ring relative grid size-11 place-items-center overflow-hidden rounded-md transition-colors hover:bg-route"
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
     >
-      <Sun className="h-4 w-4 rotate-0 scale-100 transition-all duration-500 ease-out dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all duration-500 ease-out dark:rotate-0 dark:scale-100" />
+      <Sun className="size-5 rotate-0 scale-100 transition-all duration-500 ease-out dark:-rotate-90 dark:scale-0" />
+      <Moon className="absolute size-5 rotate-90 scale-0 transition-all duration-500 ease-out dark:rotate-0 dark:scale-100" />
       <span className="sr-only">Toggle theme</span>
     </button>
   )
