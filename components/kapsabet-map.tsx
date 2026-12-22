@@ -1,68 +1,54 @@
-const tiles = [
-  { x: 9789, y: 8182 },
-  { x: 9790, y: 8182 },
-  { x: 9789, y: 8183 },
-  { x: 9790, y: 8183 },
-]
+import { MapPin } from "lucide-react"
+import { office } from "@/lib/contact"
+import { cn } from "@/lib/utils"
 
-const coverageSignals = [
-  { top: "18%", left: "22%", delay: "0ms", size: "h-2 w-2" },
-  { top: "25%", left: "41%", delay: "340ms", size: "h-1.5 w-1.5" },
-  { top: "29%", left: "74%", delay: "680ms", size: "h-2 w-2" },
-  { top: "38%", left: "18%", delay: "120ms", size: "h-1.5 w-1.5" },
-  { top: "43%", left: "60%", delay: "520ms", size: "h-2 w-2" },
-  { top: "52%", left: "33%", delay: "860ms", size: "h-1.5 w-1.5" },
-  { top: "58%", left: "77%", delay: "220ms", size: "h-2 w-2" },
-  { top: "66%", left: "24%", delay: "740ms", size: "h-2 w-2" },
-  { top: "72%", left: "49%", delay: "430ms", size: "h-1.5 w-1.5" },
-  { top: "78%", left: "68%", delay: "980ms", size: "h-2 w-2" },
-  { top: "84%", left: "38%", delay: "610ms", size: "h-1.5 w-1.5" },
-]
+const ZOOM = 15
+const TILE = 256
 
-interface KapsabetMapProps {
-  compact?: boolean
-}
+// Office position in tile units (standard web-map projection).
+const scale = 2 ** ZOOM
+const latitude = (office.latitude * Math.PI) / 180
+const officeX = ((office.longitude + 180) / 360) * scale
+const officeY = ((1 - Math.asinh(Math.tan(latitude)) / Math.PI) / 2) * scale
 
-export function KapsabetMap({ compact = false }: KapsabetMapProps) {
+// Three tiles each way around the office, which fills the box on every screen.
+const tiles = [-1, 0, 1].flatMap((row) =>
+  [-1, 0, 1].map((column) => ({ x: Math.floor(officeX) + column, y: Math.floor(officeY) + row })),
+)
+
+export function KapsabetMap({ className }: { className?: string }) {
   return (
-    <div
-      className={`relative overflow-hidden bg-[var(--route)] ${compact ? "min-h-[230px]" : "min-h-[380px]"}`}
-    >
-      <div className="absolute inset-0 grid grid-cols-2 opacity-75 saturate-[0.72] sepia-[0.18]">
+    <div className={cn("relative overflow-hidden bg-route", className)}>
+      <div className="absolute inset-0 dark:brightness-[0.7]">
         {tiles.map((tile) => (
           <img
             key={`${tile.x}-${tile.y}`}
-            src={`https://tile.openstreetmap.org/14/${tile.x}/${tile.y}.png`}
+            src={`https://tile.openstreetmap.org/${ZOOM}/${tile.x}/${tile.y}.png`}
             alt=""
-            className="h-full w-full object-cover"
-            loading="lazy"
+            width={TILE}
+            height={TILE}
+            className="absolute max-w-none"
+            style={{
+              left: `calc(50% + ${Math.round((tile.x - officeX) * TILE)}px)`,
+              top: `calc(50% + ${Math.round((tile.y - officeY) * TILE)}px)`,
+            }}
             referrerPolicy="strict-origin-when-cross-origin"
           />
         ))}
       </div>
 
-      <div className="pointer-events-none absolute inset-0 bg-[color-mix(in_oklch,var(--field)_22%,transparent)]" />
-      {coverageSignals.map((signal, index) => (
-        <span
-          key={`${signal.top}-${signal.left}`}
-          className={`pointer-events-none absolute rounded-full bg-[var(--signal-live)] shadow-[0_0_12px_color-mix(in_oklch,var(--signal-live)_80%,transparent)] ${signal.size} ${
-            compact && index > 6 ? "hidden sm:block" : ""
-          }`}
-          style={{
-            top: signal.top,
-            left: signal.left,
-            animation: "signal-glow 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite",
-            animationDelay: signal.delay,
-          }}
-          aria-hidden="true"
-        />
-      ))}
+      <div className="absolute bottom-1/2 left-1/2 flex -translate-x-1/2 flex-col items-center">
+        <span className="whitespace-nowrap rounded-md bg-paper px-2.5 py-1 text-sm font-medium text-ink shadow-[0_1px_3px_rgba(0,0,0,0.3)]">
+          Our office, Eden Plaza
+        </span>
+        <MapPin aria-hidden className="mt-1 size-8 fill-service text-service-ink" strokeWidth={1.5} />
+      </div>
 
       <a
         href="https://www.openstreetmap.org/copyright"
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute right-2 top-2 z-10 rounded bg-[var(--paper)]/95 px-2 py-1 text-[10px] font-medium leading-tight text-[var(--ink-soft)] shadow-sm sm:text-xs"
+        className="absolute bottom-0 right-0 bg-paper px-2 py-0.5 text-xs text-ink-soft hover:text-ink"
       >
         © OpenStreetMap contributors
       </a>

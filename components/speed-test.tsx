@@ -1,17 +1,8 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
-import {
-  ArrowLeft,
-  Download,
-  Gauge,
-  Play,
-  RotateCcw,
-  ShieldCheck,
-  Square,
-  Upload,
-  Wifi,
-} from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { ThreeDButton } from "@/components/opensource-ui/three-d-button"
+import { cn } from "@/lib/utils"
 
 type Stage = "ready" | "ping" | "download" | "upload" | "complete" | "error"
 
@@ -37,6 +28,10 @@ function formatMbps(value: number | null) {
   return value === null ? "—" : value.toFixed(value >= 100 ? 0 : 1)
 }
 
+function formatMs(value: number | null) {
+  return value === null ? "—" : Math.round(value).toString()
+}
+
 export function SpeedTest() {
   const [stage, setStage] = useState<Stage>("ready")
   const [download, setDownload] = useState<number | null>(null)
@@ -44,7 +39,7 @@ export function SpeedTest() {
   const [ping, setPing] = useState<number | null>(null)
   const [jitter, setJitter] = useState<number | null>(null)
   const [progress, setProgress] = useState(0)
-  const [message, setMessage] = useState("Ready when you are")
+  const [message, setMessage] = useState("Takes about 15 seconds.")
   const [history, setHistory] = useState<Result[]>([])
   const [cellular, setCellular] = useState(false)
   const controllerRef = useRef<AbortController | null>(null)
@@ -63,12 +58,6 @@ export function SpeedTest() {
   }, [])
 
   const busy = stage !== "ready" && stage !== "complete" && stage !== "error"
-  const primaryLabel = useMemo(() => {
-    if (stage === "ready" || stage === "complete" || stage === "error") return "Start speed test"
-    if (stage === "ping") return "Checking latency"
-    if (stage === "download") return "Testing download"
-    return "Testing upload"
-  }, [stage])
 
   function saveHistory(result: Result) {
     setHistory((current) => {
@@ -80,7 +69,7 @@ export function SpeedTest() {
 
   async function testPing(signal: AbortSignal) {
     setStage("ping")
-    setMessage("Checking your connection latency")
+    setMessage("Checking ping…")
     const measurements: number[] = []
     for (let index = 0; index < 6; index += 1) {
       const started = performance.now()
@@ -97,7 +86,7 @@ export function SpeedTest() {
 
   async function testDownload(signal: AbortSignal) {
     setStage("download")
-    setMessage("Measuring download speed")
+    setMessage("Measuring download…")
     const started = performance.now()
     const endsAt = started + TEST_SECONDS * 1000
     let transferred = 0
@@ -127,7 +116,7 @@ export function SpeedTest() {
 
   function testUpload(signal: AbortSignal) {
     setStage("upload")
-    setMessage("Measuring upload speed")
+    setMessage("Measuring upload…")
     const started = performance.now()
     const endsAt = started + TEST_SECONDS * 1000
     let transferred = 0
@@ -180,15 +169,15 @@ export function SpeedTest() {
       const up = await testUpload(controller.signal)
       setProgress(100)
       setStage("complete")
-      setMessage("Test complete")
+      setMessage("Done.")
       saveHistory({ date: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric" }), download: down, upload: up, ...latency })
     } catch (error) {
       if ((error as DOMException).name === "AbortError") {
         setStage("ready")
-        setMessage("Test cancelled")
+        setMessage("Test stopped.")
       } else {
         setStage("error")
-        setMessage("We could not complete this test. Please try again.")
+        setMessage("The test couldn’t finish. Check your connection and try again.")
       }
     } finally {
       controllerRef.current = null
@@ -206,66 +195,107 @@ export function SpeedTest() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--field)] text-[var(--ink)]">
-      <header className="border-b border-[var(--route)] bg-[var(--paper)]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">
-          <a href="/" className="group flex items-center gap-3" aria-label="Back to Seacom Networks">
-            <span className="grid size-10 place-items-center rounded-lg bg-[var(--ink)] text-[var(--service)]"><Wifi className="size-5" /></span>
-            <span>
-              <span className="block text-sm font-semibold tracking-tight">Seacom Networks</span>
-              <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--ink-soft)]">Kapsabet</span>
-            </span>
-          </a>
-          <a href="/" className="inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-[var(--signal)]"><ArrowLeft className="size-4" /> Back to site</a>
-        </div>
-      </header>
+    <main className="wrap py-14 lg:py-20">
+      <h1 className="text-[clamp(2rem,4.2vw,3.25rem)]">Speed test</h1>
+      <p className="mt-4 max-w-[56ch] text-lg text-ink-soft">
+        Check what this device is getting right now. For the clearest result, pause any downloads and use a cable instead
+        of Wi-Fi if you can.
+      </p>
 
-      <main className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-20">
-        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
-          <section className="lg:sticky lg:top-10">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--service)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-[var(--ink)]"><Gauge className="size-4" /> Connection check</p>
-            <h1 className="max-w-xl text-4xl font-semibold tracking-[-0.02em] md:text-6xl">Know what your internet can do.</h1>
-            <p className="mt-5 max-w-lg text-base leading-7 text-[var(--ink-soft)]">Measure the connection from this device to help choose the right Seacom plan or troubleshoot a slow connection.</p>
-            <div className="mt-8 rounded-2xl border border-[var(--route)] bg-[var(--paper)] p-5">
-              <div className="flex gap-3"><ShieldCheck className="mt-0.5 size-5 shrink-0 text-[var(--signal)]" /><p className="text-sm leading-6 text-[var(--ink-soft)]">Results can vary with Wi-Fi distance, other devices using the network, and your browser. For the clearest result, pause downloads and use a wired connection if possible.</p></div>
-              {cellular && <p className="mt-4 rounded-lg bg-[var(--service)] px-3 py-2 text-xs font-medium leading-5">You appear to be on mobile data. This test may use a meaningful amount of data.</p>}
-            </div>
-          </section>
+      <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.5fr_1.5fr_1fr_1fr] lg:items-end">
+        <Reading label="Download" value={formatMbps(download)} unit="Mbps" active={stage === "download"} large />
+        <Reading label="Upload" value={formatMbps(upload)} unit="Mbps" active={stage === "upload"} large />
+        <Reading label="Ping" value={formatMs(ping)} unit="ms" active={stage === "ping"} />
+        <Reading label="Jitter" value={formatMs(jitter)} unit="ms" active={stage === "ping"} />
+      </dl>
 
-          <section className="overflow-hidden rounded-2xl border border-[var(--route)] bg-[var(--paper)] shadow-[0_12px_40px_rgba(25,50,47,0.06)]">
-            <div className="border-b border-[var(--route)] px-6 py-5 md:px-8">
-              <div className="flex items-center justify-between gap-4"><div><p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--ink-soft)]">Seacom speed test</p><p className="mt-1 text-lg font-semibold">{message}</p></div><span className="rounded-full bg-[var(--field)] px-3 py-1.5 text-xs font-normal">{busy ? `${Math.round(progress)}%` : stage === "complete" ? "Complete" : "Ready"}</span></div>
-              <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-[var(--field)]"><div className="h-full rounded-full bg-[var(--signal)] transition-[width] duration-300" style={{ width: `${progress}%` }} /></div>
-            </div>
+      <div
+        role="progressbar"
+        aria-label="Test progress"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(progress)}
+        className="mt-8 h-2 overflow-hidden rounded-full bg-route"
+      >
+        <div className="h-full bg-service transition-[width] duration-300" style={{ width: `${progress}%` }} />
+      </div>
 
-            <div className="p-6 md:p-8">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <Metric icon={<Download className="size-5" />} label="Download" value={formatMbps(download)} unit="Mbps" active={stage === "download"} />
-                <Metric icon={<Upload className="size-5" />} label="Upload" value={formatMbps(upload)} unit="Mbps" active={stage === "upload"} />
-                <Metric icon={<Wifi className="size-5" />} label="Ping" value={ping === null ? "—" : Math.round(ping).toString()} unit="ms" active={stage === "ping"} />
-                <Metric icon={<Gauge className="size-5" />} label="Jitter" value={jitter === null ? "—" : Math.round(jitter).toString()} unit="ms" active={stage === "ping"} />
-              </div>
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <ThreeDButton onClick={busy ? stopTest : startTest} variant={busy ? "soft" : "solid"}>
+          {busy ? "Stop" : stage === "ready" ? "Start the test" : "Test again"}
+        </ThreeDButton>
+        <p role="status">{message}</p>
+      </div>
+      {cellular && (
+        <p className="mt-4 font-medium">You seem to be on mobile data. This test can use a lot of it.</p>
+      )}
 
-              <div className="mt-7 flex flex-wrap gap-3">
-                <button type="button" onClick={busy ? stopTest : startTest} className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[var(--ink)] px-5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60">
-                  {busy ? <Square className="size-4 fill-current" /> : <Play className="size-4 fill-current" />}{busy ? "Stop test" : primaryLabel}
-                </button>
-                {(stage === "complete" || stage === "error") && <button type="button" onClick={startTest} className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-[var(--route)] px-5 text-sm font-medium hover:bg-[var(--field)]"><RotateCcw className="size-4" /> Test again</button>}
-              </div>
-              <p className="mt-4 text-xs leading-5 text-[var(--ink-soft)]">Benchmark traffic is securely handled by Cloudflare’s speed-test service. No account or personal details are required.</p>
-            </div>
+      {history.length > 0 && (
+        <section className="mt-16 max-w-2xl" aria-labelledby="history-heading">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="history-heading" className="text-2xl">
+              Your last results
+            </h2>
+            <button type="button" onClick={clearHistory} className="text-link">
+              Clear
+            </button>
+          </div>
+          <table className="mt-4 w-full text-left tabular-nums">
+            <thead className="text-sm text-ink-soft">
+              <tr>
+                <th scope="col" className="py-2 font-normal">Date</th>
+                <th scope="col" className="py-2 text-right font-normal">Down, Mbps</th>
+                <th scope="col" className="py-2 text-right font-normal">Up, Mbps</th>
+                <th scope="col" className="py-2 text-right font-normal">Ping, ms</th>
+              </tr>
+            </thead>
+            <tbody>
+              {history.map((result, index) => (
+                <tr key={`${result.date}-${index}`} className="border-t">
+                  <td className="py-2.5">{result.date}</td>
+                  <td className="py-2.5 text-right font-semibold">{result.download.toFixed(1)}</td>
+                  <td className="py-2.5 text-right">{result.upload.toFixed(1)}</td>
+                  <td className="py-2.5 text-right">{Math.round(result.ping)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
 
-            {history.length > 0 && <div className="border-t border-[var(--route)] bg-[var(--field)] px-6 py-5 md:px-8">
-              <div className="mb-4 flex items-center justify-between"><h2 className="text-sm font-semibold">Recent results</h2><button type="button" onClick={clearHistory} className="text-xs font-semibold text-[var(--ink-soft)] underline underline-offset-4 hover:text-[var(--ink)]">Clear</button></div>
-              <div className="space-y-2">{history.map((result, index) => <div key={`${result.date}-${index}`} className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-3 rounded-lg bg-[var(--paper)] px-3 py-3 text-xs"><span className="font-medium text-[var(--ink-soft)]">{result.date}</span><span className="font-semibold">{result.download.toFixed(1)} Mbps down</span><span>{result.upload.toFixed(1)} up</span><span>{Math.round(result.ping)} ms</span></div>)}</div>
-            </div>}
-          </section>
-        </div>
-      </main>
-    </div>
+      <p className="mt-16 max-w-[60ch] text-sm text-ink-soft">
+        The test sends and receives data through Cloudflare’s speed-test service. Results are saved only in this browser.
+      </p>
+    </main>
   )
 }
 
-function Metric({ icon, label, value, unit, active }: { icon: ReactNode; label: string; value: string; unit: string; active: boolean }) {
-  return <div className={`rounded-xl border p-5 transition-colors ${active ? "border-[var(--signal)] bg-[var(--service)]" : "border-[var(--route)] bg-[var(--field)]"}`}><div className="flex items-center gap-2 text-[var(--ink-soft)]">{icon}<span className="text-[11px] font-semibold uppercase tracking-[0.14em]">{label}</span></div><p className="mt-6 text-3xl font-semibold tracking-tight">{value}<span className="ml-1 text-sm font-semibold text-[var(--ink-soft)]">{unit}</span></p></div>
+function Reading({
+  label,
+  value,
+  unit,
+  active,
+  large = false,
+}: {
+  label: string
+  value: string
+  unit: string
+  active: boolean
+  large?: boolean
+}) {
+  return (
+    <div>
+      <dt className={cn("transition-colors", active ? "font-medium text-signal" : "text-ink-soft")}>{label}</dt>
+      <dd
+        className={cn(
+          "font-semibold tabular-nums leading-none tracking-tight",
+          large ? "text-[clamp(2.5rem,6vw,4rem)]" : "text-4xl lg:pb-1.5",
+          value === "—" && "text-line",
+        )}
+      >
+        {value}
+        <span className="ml-1.5 text-base font-normal tracking-normal text-ink-soft">{unit}</span>
+      </dd>
+    </div>
+  )
 }
